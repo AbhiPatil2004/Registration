@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}
+<title>Registration page</title>
+{% endblock %}
+
+{% block body_block %}
+
+    <center>
+    {% if registration %}
+        <div class='container'>
+        <div class='jumbotron'>
+    
+       <h1>Registration was successfilly done</h1>
+       
+       </div>
+       </div>
+
+    {% else %}
+    <div class='container'>
+       <div class='jumbotron'>
+            <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {{ESUO.as_p}}
+            {{ESPO.as_p}}
+            <input type="submit" value="registration">
+        </form>     
+        </div>
+    </div>
+    {% endif %}
+    </center>
+
+{% endblock %}
+</body>
+</html>
